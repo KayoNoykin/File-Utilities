@@ -9,4 +9,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Compile Remove="File Utilities Tests\**" />
+    <EmbeddedResource Remove="File Utilities Tests\**" />
+    <None Remove="File Utilities Tests\**" />
+  </ItemGroup>
+
 </Project>
