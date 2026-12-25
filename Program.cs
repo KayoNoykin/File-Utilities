@@ -1,8 +1,6 @@
-using System;
-
 namespace File_Utilities
 {
-    static internal class Program
+    internal static class Program
     {
         static void main() { }
     }

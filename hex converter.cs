@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.IO;
-
-namespace File_Utilities
+﻿namespace File_Utilities
 {
     internal class HexConverter
     {
@@ -94,8 +89,10 @@ namespace File_Utilities
                 
                 case 14:
                     return "E";
+
                 case 15:
                     return "F";
+
                 default:
                     return digit.ToString();
             }

@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace File_Utilities
+﻿namespace File_Utilities
 {
-    internal class copy_file
+    internal class CopyFile
     {
         // copy should handle directories, so needs to copy every file within the directory.
         // DO NOT USE EXISTING COPY FUNCTION
