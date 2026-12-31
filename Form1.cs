@@ -32,7 +32,7 @@ namespace File_Utilities
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            // when selected index changes, change the UI a bit? - new form?
         }
     }
 }

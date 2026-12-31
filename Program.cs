@@ -1,7 +1,13 @@
 namespace File_Utilities
 {
-    internal static class Program
+    static class Program
     {
-        static void main() { }
+        [STAThread]
+        static void main() 
+        {
+            Application.EnableVisualStyles();
+            Application.SetCompatibleTextRenderingDefault(false);
+            Application.Run(new Form1());
+        }
     }
 }
