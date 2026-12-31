@@ -20,12 +20,43 @@ namespace File_Utilities
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            functionComboBox.SelectedIndex = 0;
+            offsetComboBox.Visible = false;
+            offsetComboBox.SelectedIndex = 0;
+            customOffsetTextBox.Visible = false;
         }
 
-        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        private void functionComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            // when selected index changes, change the UI a bit? - new form?
+            if (functionComboBox.SelectedIndex == 2)
+            {
+                offsetComboBox.Visible = true;
+                if (offsetComboBox.SelectedIndex == 5)
+                {
+                    customOffsetTextBox.Visible = true;
+                }
+                else
+                {
+                    customOffsetTextBox.Visible = false;
+                }
+            }
+            else
+            {
+                offsetComboBox.Visible = false;
+                customOffsetTextBox.Visible = false;
+            }
+        }
+
+        private void offsetComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (offsetComboBox.SelectedIndex == 5)
+            {
+                customOffsetTextBox.Visible = true;
+            }
+            else
+            {
+                customOffsetTextBox.Visible = false;
+            }
         }
 
         private void runButton_Click(object sender, EventArgs e)
@@ -35,24 +66,34 @@ namespace File_Utilities
             string outPath = outPathTextBox.Text;
 
             // Get from dropdown when using hex converter
-            int offset = 0;
+            int offset;
 
-            int functionState = comboBox1.SelectedIndex;
+            int functionState = functionComboBox.SelectedIndex;
             switch (functionState)
             {
                 // Copy
                 case 0:
                     Copy(sourcePath, outPath);
+#if DEBUG
+                    Console.WriteLine($"You called copy on {sourcePath} to {outPath}");
+#endif
                     break;
 
                 // Move
                 case 1:
                     MoveFiles(sourcePath, outPath);
+#if DEBUG
+                    Console.WriteLine($"You called move on {sourcePath} to {outPath}");
+#endif
                     break;
 
                 // Dec->Hex
                 case 2:
+                    offset = GetOffset();
                     ConvertFile(sourcePath, outPath, offset);
+#if DEBUG
+                    Console.WriteLine($"You called dec->hex on {sourcePath} to {outPath}");
+#endif
                     break;
 
                 default:
@@ -65,6 +106,7 @@ namespace File_Utilities
         {
             CommonOpenFileDialog sourcePathDialog = new CommonOpenFileDialog();
             sourcePathDialog.InitialDirectory = "C:\\Users";
+            sourcePathDialog.IsFolderPicker = true;
             if (sourcePathDialog.ShowDialog() == CommonFileDialogResult.Ok)
             {
                 sourcePathTextBox.Text = sourcePathDialog.FileName;
@@ -79,6 +121,43 @@ namespace File_Utilities
             if (outPathDialog.ShowDialog() == CommonFileDialogResult.Ok)
             {
                 outPathTextBox.Text = outPathDialog.FileName;
+            }
+        }
+        private int GetOffset()
+        {
+            switch (offsetComboBox.SelectedIndex)
+            {
+                // No Offset
+                case 0:
+                    return 0;
+
+                // Weapon
+                case 1:
+                    return 0x00000000;
+
+                // Armor
+                case 2:
+                    return 0x10000000;
+
+                // Accessories
+                case 3:
+                    return 0x20000000;
+
+                // Goods
+                case 4:
+                    return 0x40000000;
+
+                // Custom
+                case 5:
+                    int offset;
+                    if (int.TryParse(customOffsetTextBox.Text, out offset))
+                    {
+                        return offset;
+                    }
+                    throw new Exception("No custom offset provided");
+
+                default:
+                    return 0;
             }
         }
     }
