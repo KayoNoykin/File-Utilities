@@ -30,6 +30,7 @@
         {
             sourcePathDialog = new FolderBrowserDialog();
             outPathDialog = new FolderBrowserDialog();
+            comboBox1 = new ComboBox();
             SuspendLayout();
             // 
             // sourcePathDialog
@@ -40,11 +41,23 @@
             // 
             outPathDialog.HelpRequest += outPathDialog_HelpRequest;
             // 
+            // comboBox1
+            // 
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Copy Files", "Move Files", "Convert Decimal to Hexadecimal" });
+            comboBox1.Location = new Point(339, 136);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(301, 40);
+            comboBox1.TabIndex = 0;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1463, 805);
+            Controls.Add(comboBox1);
             Name = "Form1";
             Text = "Form1";
             Load += Form1_Load;
@@ -54,5 +67,6 @@
         #endregion
         private FolderBrowserDialog sourcePathDialog;
         private FolderBrowserDialog outPathDialog;
+        private ComboBox comboBox1;
     }
 }
