@@ -3,7 +3,7 @@
     internal class HexConverter
     {
         // currently writing for files where the decimal number occurs first
-        internal void ConvertFile(string sourcePath, string outPath, int offset = 0)
+        internal static void ConvertFile(string sourcePath, string outPath, int offset = 0)
         {
             StreamReader sr = new StreamReader(sourcePath);
             StreamWriter sw = new StreamWriter(outPath);
@@ -37,7 +37,7 @@
         }
 
         // could just use int.ToString('x), but will write own converter
-        private string DecToHex(int decNum, int offset = 0)
+        private static string DecToHex(int decNum, int offset = 0)
         {
             int quotient = decNum;
             if (offset != 0) quotient += offset;
@@ -66,7 +66,7 @@
             return result;
         }
 
-        private string HexDigits(int digit)
+        private static string HexDigits(int digit)
         {
             switch (digit)
             {

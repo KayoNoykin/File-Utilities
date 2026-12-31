@@ -31,6 +31,7 @@
             sourcePathDialog = new FolderBrowserDialog();
             outPathDialog = new FolderBrowserDialog();
             comboBox1 = new ComboBox();
+            runButton = new Button();
             SuspendLayout();
             // 
             // sourcePathDialog
@@ -53,11 +54,22 @@
             comboBox1.TabIndex = 0;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
+            // runButton
+            // 
+            runButton.Location = new Point(665, 317);
+            runButton.Name = "runButton";
+            runButton.Size = new Size(75, 23);
+            runButton.TabIndex = 1;
+            runButton.Text = "Run";
+            runButton.UseVisualStyleBackColor = true;
+            runButton.Click += runButton_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(788, 377);
+            Controls.Add(runButton);
             Controls.Add(comboBox1);
             Margin = new Padding(2, 1, 2, 1);
             Name = "Form1";
@@ -70,5 +82,6 @@
         private FolderBrowserDialog sourcePathDialog;
         private FolderBrowserDialog outPathDialog;
         private ComboBox comboBox1;
+        private Button runButton;
     }
 }
