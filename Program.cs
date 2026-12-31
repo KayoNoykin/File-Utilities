@@ -1,9 +1,9 @@
 namespace File_Utilities
 {
-    static class Program
+    internal static class Program
     {
         [STAThread]
-        static void main() 
+        static void Main() 
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);

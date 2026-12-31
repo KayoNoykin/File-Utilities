@@ -28,19 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            sourcePathDialog = new FolderBrowserDialog();
-            outPathDialog = new FolderBrowserDialog();
             comboBox1 = new ComboBox();
             runButton = new Button();
+            sourcePathTextBox = new TextBox();
+            sourcePathDialogButton = new Button();
+            colorDialog1 = new ColorDialog();
+            outPathDialogButton = new Button();
+            outPathTextBox = new TextBox();
             SuspendLayout();
-            // 
-            // sourcePathDialog
-            // 
-            sourcePathDialog.HelpRequest += sourcePathDialog_HelpRequest;
-            // 
-            // outPathDialog
-            // 
-            outPathDialog.HelpRequest += outPathDialog_HelpRequest;
             // 
             // comboBox1
             // 
@@ -64,11 +59,49 @@
             runButton.UseVisualStyleBackColor = true;
             runButton.Click += runButton_Click;
             // 
+            // sourcePathTextBox
+            // 
+            sourcePathTextBox.Location = new Point(143, 180);
+            sourcePathTextBox.Name = "sourcePathTextBox";
+            sourcePathTextBox.Size = new Size(387, 23);
+            sourcePathTextBox.TabIndex = 2;
+            // 
+            // sourcePathDialogButton
+            // 
+            sourcePathDialogButton.Location = new Point(536, 180);
+            sourcePathDialogButton.Name = "sourcePathDialogButton";
+            sourcePathDialogButton.Size = new Size(75, 23);
+            sourcePathDialogButton.TabIndex = 3;
+            sourcePathDialogButton.Text = "Open";
+            sourcePathDialogButton.UseVisualStyleBackColor = true;
+            sourcePathDialogButton.Click += sourcePathDialogButton_Click;
+            // 
+            // outPathDialogButton
+            // 
+            outPathDialogButton.Location = new Point(536, 238);
+            outPathDialogButton.Name = "outPathDialogButton";
+            outPathDialogButton.Size = new Size(75, 23);
+            outPathDialogButton.TabIndex = 5;
+            outPathDialogButton.Text = "Open";
+            outPathDialogButton.UseVisualStyleBackColor = true;
+            outPathDialogButton.Click += outPathDialogButton_Click;
+            // 
+            // outPathTextBox
+            // 
+            outPathTextBox.Location = new Point(143, 238);
+            outPathTextBox.Name = "outPathTextBox";
+            outPathTextBox.Size = new Size(387, 23);
+            outPathTextBox.TabIndex = 4;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(788, 377);
+            Controls.Add(outPathDialogButton);
+            Controls.Add(outPathTextBox);
+            Controls.Add(sourcePathDialogButton);
+            Controls.Add(sourcePathTextBox);
             Controls.Add(runButton);
             Controls.Add(comboBox1);
             Margin = new Padding(2, 1, 2, 1);
@@ -76,12 +109,16 @@
             Text = "Form1";
             Load += Form1_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
-        private FolderBrowserDialog sourcePathDialog;
-        private FolderBrowserDialog outPathDialog;
         private ComboBox comboBox1;
         private Button runButton;
+        private TextBox sourcePathTextBox;
+        private Button sourcePathDialogButton;
+        private ColorDialog colorDialog1;
+        private Button outPathDialogButton;
+        private TextBox outPathTextBox;
     }
 }

@@ -1,4 +1,3 @@
 <Solution>
-  <Project Path="File Utilities Tests/File Utilities Tests.csproj" />
   <Project Path="File Utilities.csproj" />
 </Solution>
