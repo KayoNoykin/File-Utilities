@@ -23,7 +23,9 @@ namespace FileUtilitiesWinforms
             functionComboBox.SelectedIndex = 0;
             offsetComboBox.Visible = false;
             offsetComboBox.SelectedIndex = 0;
+            offsetLabel.Visible = false;
             customOffsetTextBox.Visible = false;
+            customOffsetLabel.Visible = false;
         }
 
         private void functionComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -31,19 +33,24 @@ namespace FileUtilitiesWinforms
             if (functionComboBox.SelectedIndex == 2)
             {
                 offsetComboBox.Visible = true;
+                offsetLabel.Visible = true;
                 if (offsetComboBox.SelectedIndex == 5)
                 {
                     customOffsetTextBox.Visible = true;
+                    customOffsetLabel.Visible = true;
                 }
                 else
                 {
                     customOffsetTextBox.Visible = false;
+                    customOffsetLabel.Visible = false;
                 }
             }
             else
             {
                 offsetComboBox.Visible = false;
+                offsetLabel.Visible = false;
                 customOffsetTextBox.Visible = false;
+                customOffsetLabel.Visible = false;
             }
         }
 
@@ -52,10 +59,12 @@ namespace FileUtilitiesWinforms
             if (offsetComboBox.SelectedIndex == 5)
             {
                 customOffsetTextBox.Visible = true;
+                customOffsetLabel.Visible = true;
             }
             else
             {
                 customOffsetTextBox.Visible = false;
+                customOffsetLabel.Visible = false;
             }
         }
 

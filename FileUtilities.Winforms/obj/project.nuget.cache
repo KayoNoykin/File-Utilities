@@ -1,11 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "52abmbEY2no=",
+  "dgSpecHash": "viPO6zAew60=",
   "success": true,
-  "projectFilePath": "G:\\VisualStudio\\repos\\FileUtilities\\FileUtilities.Winforms\\FileUtilities.Winforms.csproj",
+  "projectFilePath": "C:\\Users\\Kayo\\source\\repos\\FileUtilities\\FileUtilities.Winforms\\FileUtilities.Winforms.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\Jess\\.nuget\\packages\\microsoft-windowsapicodepack-core\\1.1.5\\microsoft-windowsapicodepack-core.1.1.5.nupkg.sha512",
-    "C:\\Users\\Jess\\.nuget\\packages\\microsoft-windowsapicodepack-shell\\1.1.5\\microsoft-windowsapicodepack-shell.1.1.5.nupkg.sha512"
+    "C:\\Users\\Kayo\\.nuget\\packages\\microsoft-windowsapicodepack-core\\1.1.5\\microsoft-windowsapicodepack-core.1.1.5.nupkg.sha512",
+    "C:\\Users\\Kayo\\.nuget\\packages\\microsoft-windowsapicodepack-shell\\1.1.5\\microsoft-windowsapicodepack-shell.1.1.5.nupkg.sha512"
   ],
   "logs": []
 }

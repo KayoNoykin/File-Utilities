@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FileUtilities.Winforms")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+2995f42ce8f0c89b759b8bc5e38681d593a5dc58")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d692f1fa25473b1aedda1174d72dbf879159d26a")]
 [assembly: System.Reflection.AssemblyProductAttribute("FileUtilities.Winforms")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FileUtilities.Winforms")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
