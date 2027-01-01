@@ -5,11 +5,11 @@
         // copy should handle directories, so needs to copy every file within the directory.
         // I'm just going to use the existing copy function for now, or this would be a nightmare for anything but text
         // Should I add a dryrun flag to not modify files when enabled?
-        public static void Copy(string sourcePath, string outPath)
+        public static void Copy(string sourcePath, string outPath, bool dryrun = false)
         {
             if (File.Exists(sourcePath))
             {
-                CopyFile(sourcePath, outPath);
+                CopyFile(sourcePath, outPath, dryrun);
 #if DEBUG
                 Console.WriteLine($"Copying {sourcePath} to {outPath}");
 #endif
@@ -28,19 +28,19 @@
                     Console.WriteLine($"relOut for {dest} to {outPath} = {relOut}");
 #endif
                     //Recursive copy to handle file trees
-                    Copy(dest, relOut);
+                    Copy(dest, relOut, dryrun);
                 }
             }
         }
 
-        internal static void CopyFile(string sourcePath, string outPath)
+        internal static void CopyFile(string sourcePath, string outPath, bool dryrun = false)
         {
-            File.Copy(sourcePath, outPath);
+            if (!dryrun) File.Copy(sourcePath, outPath);
         }
 
-        public static void MoveFiles(string sourcePath, string outPath)
+        public static void MoveFiles(string sourcePath, string outPath, bool dryrun = false)
         {
-            Copy(sourcePath, outPath);
+            Copy(sourcePath, outPath, dryrun);
             // Delete original files
         }
     }

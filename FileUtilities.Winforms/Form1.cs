@@ -26,6 +26,9 @@ namespace FileUtilitiesWinforms
             offsetLabel.Visible = false;
             customOffsetTextBox.Visible = false;
             customOffsetLabel.Visible = false;
+#if DEBUG
+            dryrunCheckBox.Visible = true;
+#endif
         }
 
         private void functionComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -77,12 +80,14 @@ namespace FileUtilitiesWinforms
             // Get from dropdown when using hex converter
             int offset;
 
+            bool dryrun = dryrunCheckBox.Checked;
+
             int functionState = functionComboBox.SelectedIndex;
             switch (functionState)
             {
                 // Copy
                 case 0:
-                    Copy(sourcePath, outPath);
+                    Copy(sourcePath, outPath, dryrun);
 #if DEBUG
                     Console.WriteLine($"You called copy on {sourcePath} to {outPath}");
 #endif
@@ -90,7 +95,7 @@ namespace FileUtilitiesWinforms
 
                 // Move
                 case 1:
-                    MoveFiles(sourcePath, outPath);
+                    MoveFiles(sourcePath, outPath, dryrun);
 #if DEBUG
                     Console.WriteLine($"You called move on {sourcePath} to {outPath}");
 #endif
@@ -99,7 +104,7 @@ namespace FileUtilitiesWinforms
                 // Dec->Hex
                 case 2:
                     offset = GetOffset();
-                    ConvertFile(sourcePath, outPath, offset);
+                    ConvertFile(sourcePath, outPath, offset, dryrun);
 #if DEBUG
                     Console.WriteLine($"You called dec->hex on {sourcePath} to {outPath}");
 #endif
@@ -168,6 +173,11 @@ namespace FileUtilitiesWinforms
                 default:
                     return 0;
             }
+        }
+
+        private void dryrunCheckBox_CheckedChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -5,7 +5,6 @@
     <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>File_Utilities</RootNamespace>
     <Nullable>enable</Nullable>
-    <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
