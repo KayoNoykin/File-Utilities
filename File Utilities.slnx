@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="FileUtilities.Avalonia/FileUtilities.Avalonia.csproj" Id="b32f9207-a035-4a38-a97e-09ef941ff456" />
   <Project Path="FileUtilities.Winforms/FileUtilities.Winforms.csproj" />
   <Project Path="FileUtilitiesCommon/FileUtilitiesCommon.csproj" />
 </Solution>
