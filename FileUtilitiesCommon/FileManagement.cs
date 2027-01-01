@@ -1,10 +1,10 @@
-﻿namespace File_Utilities
+﻿namespace FileUtilitiesCommon
 {
-    internal class FileManagement
+    public class FileManagement
     {
         // copy should handle directories, so needs to copy every file within the directory.
         // I'm just going to use the existing copy function for now, or this would be a nightmare for anything but text
-        internal static void Copy(string sourcePath, string outPath)
+        public static void Copy(string sourcePath, string outPath)
         {
             if (File.Exists(sourcePath))
             {
@@ -21,7 +21,7 @@
             File.Copy(sourcePath, outPath);
         }
 
-        internal static void MoveFiles(string sourcePath, string outPath)
+        public static void MoveFiles(string sourcePath, string outPath)
         {
             
         }

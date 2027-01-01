@@ -1,4 +1,4 @@
-﻿namespace File_Utilities
+﻿namespace FileUtilitiesWinforms
 {
     partial class Form1
     {

@@ -3,20 +3,19 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
-    <RootNamespace>File_Utilities</RootNamespace>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="File Utilities Tests\**" />
-    <EmbeddedResource Remove="File Utilities Tests\**" />
-    <None Remove="File Utilities Tests\**" />
+    <ProjectReference Include="..\FileUtilitiesCommon\FileUtilitiesCommon.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft-WindowsAPICodePack-Shell" Version="1.1.5" />
+    <Compile Update="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
   </ItemGroup>
 
 </Project>

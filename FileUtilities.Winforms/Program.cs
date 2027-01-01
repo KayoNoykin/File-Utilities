@@ -1,4 +1,4 @@
-namespace File_Utilities
+namespace FileUtilitiesWinforms
 {
     internal static class Program
     {

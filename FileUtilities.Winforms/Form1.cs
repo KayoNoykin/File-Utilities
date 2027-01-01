@@ -6,10 +6,10 @@ using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
 using Microsoft.WindowsAPICodePack.Dialogs;
-using static File_Utilities.FileManagement;
-using static File_Utilities.HexConverter;
+using static FileUtilitiesCommon.FileManagement;
+using static FileUtilitiesCommon.HexConverter;
 
-namespace File_Utilities
+namespace FileUtilitiesWinforms
 {
     public partial class Form1 : Form
     {
