@@ -4,15 +4,32 @@
     {
         // copy should handle directories, so needs to copy every file within the directory.
         // I'm just going to use the existing copy function for now, or this would be a nightmare for anything but text
+        // Should I add a dryrun flag to not modify files when enabled?
         public static void Copy(string sourcePath, string outPath)
         {
             if (File.Exists(sourcePath))
             {
                 CopyFile(sourcePath, outPath);
+#if DEBUG
+                Console.WriteLine($"Copying {sourcePath} to {outPath}");
+#endif
             }
             else if (Directory.Exists(sourcePath))
             {
-                
+                string[] contents = Directory.GetFiles(sourcePath);
+                foreach (string dest in contents)
+                {
+                    // get relative path from absolute path
+                    string relPath = dest.Remove(0, sourcePath.Length);
+                    // create new outpath relative to outpath directory
+                    string relOut = outPath + relPath;
+#if DEBUG
+                    Console.WriteLine($"relPath for {dest} in {sourcePath} = {relPath}");
+                    Console.WriteLine($"relOut for {dest} to {outPath} = {relOut}");
+#endif
+                    //Recursive copy to handle file trees
+                    Copy(dest, relOut);
+                }
             }
         }
 
@@ -23,7 +40,8 @@
 
         public static void MoveFiles(string sourcePath, string outPath)
         {
-            
+            Copy(sourcePath, outPath);
+            // Delete original files
         }
     }
 }

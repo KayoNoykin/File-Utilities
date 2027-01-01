@@ -2,7 +2,7 @@
 {
     public class HexConverter
     {
-        // currently writing for files where the decimal number occurs first
+        // currently writing only for files where the decimal number occurs first
         public static void ConvertFile(string sourcePath, string outPath, int offset = 0)
         {
             StreamReader sr = new StreamReader(sourcePath);
