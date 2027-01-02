@@ -1,4 +1,6 @@
-﻿namespace FileUtilitiesCommon
+﻿using System.Diagnostics;
+
+namespace FileUtilitiesCommon
 {
     public class FileManagement
     {
@@ -11,7 +13,7 @@
             {
                 CopyFile(sourcePath, outPath, dryrun);
 #if DEBUG
-                Console.WriteLine($"Copying {sourcePath} to {outPath}");
+                Debug.WriteLine($"Copying {sourcePath} to {outPath}");
 #endif
             }
             else if (Directory.Exists(sourcePath))
@@ -24,8 +26,8 @@
                     // create new outpath relative to outpath directory
                     string relOut = outPath + relPath;
 #if DEBUG
-                    Console.WriteLine($"relPath for {dest} in {sourcePath} = {relPath}");
-                    Console.WriteLine($"relOut for {dest} to {outPath} = {relOut}");
+                    Debug.WriteLine($"relPath for {dest} in {sourcePath} = {relPath}");
+                    Debug.WriteLine($"relOut for {dest} to {outPath} = {relOut}");
 #endif
                     //Recursive copy to handle file trees
                     Copy(dest, relOut, dryrun);
