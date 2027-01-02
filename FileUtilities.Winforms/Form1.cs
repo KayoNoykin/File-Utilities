@@ -88,27 +88,27 @@ namespace FileUtilitiesWinforms
             {
                 // Copy
                 case 0:
-                    Copy(sourcePath, outPath, dryrun);
 #if DEBUG
                     Debug.WriteLine($"You called copy on {sourcePath} to {outPath}");
 #endif
+                    Copy(sourcePath, outPath, dryrun);
                     break;
 
                 // Move
                 case 1:
-                    MoveFiles(sourcePath, outPath, dryrun);
 #if DEBUG
                     Debug.WriteLine($"You called move on {sourcePath} to {outPath}");
 #endif
+                    MoveFiles(sourcePath, outPath, dryrun);
                     break;
 
                 // Dec->Hex
                 case 2:
-                    offset = GetOffset();
-                    ConvertFile(sourcePath, outPath, offset, dryrun);
 #if DEBUG
                     Debug.WriteLine($"You called dec->hex on {sourcePath} to {outPath}");
 #endif
+                    offset = GetOffset();
+                    ConvertFile(sourcePath, outPath, offset, dryrun);
                     break;
 
                 default:

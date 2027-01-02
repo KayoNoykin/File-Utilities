@@ -18,7 +18,9 @@ namespace FileUtilitiesCommon
             }
             else if (Directory.Exists(sourcePath))
             {
-                string[] contents = Directory.GetFiles(sourcePath);
+                string[] files = Directory.GetFiles(sourcePath);
+                string[] directories = Directory.GetDirectories(sourcePath);
+                string[] contents = files.Union(directories).ToArray();
                 foreach (string dest in contents)
                 {
                     // get relative path from absolute path
